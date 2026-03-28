@@ -1,0 +1,369 @@
+DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Piyush - Tharu<! Youth Learner & Storyteller</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23667eea" width="1200" height="600"/><circle fill="%23ffffff" opacity="0.1" cx="200" cy="150" r="100"/><circle fill="%23ffffff" opacity="0.05" cx="1000" cy="400" r="150"/><path fill="%23764ba2" opacity="0.3" d="M0 500 Q300 400 600 500 T1200 500 L1200 600 L0 600 Z"/></svg>');
+            background-size: cover;
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            margin-bottom: 1rem;
+        }
+
+        .einstein-quote {
+            font-size: 1.2rem;
+            font-style: italic;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 1.5rem;
+            background: rgba(255,255,255,0.2);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        section {
+            padding: 4rem 0;
+            background: rgba(255,255,255,0.95);
+            margin: 2rem 0;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .section-alt {
+            background: rgba(102, 126, 234, 0.95);
+            color: white;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #4a5568;
+        }
+
+        .section-alt h2 {
+            color: white;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .section-alt .card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+        }
+
+        .card h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .section-alt .card h3 {
+            color: #fff;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        ul li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        ul li::before {
+            content: "✨";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+        }
+
+        .section-alt ul li::before {
+            color: #fff;
+        }
+
+        .strengths-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .strength {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .challenge {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        footer {
+            background: #2d3748;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        .social-links {
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: #667eea;
+            font-size: 1.5rem;
+            margin: 0 1rem;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: #fff;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #a8edea 0%, #fed6e3 100%);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            display: inline-block;
+            margin: 0.5rem 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🌟 Piyush</h1>
+            <p class="subtitle">15-year-old Tharu Tribe Learner | Filmmaker | Community Builder</p>
+            <p>Nanakmatta Public School, Uttarakhand</p>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="einstein-quote">
+                "Strive not to be a success, but rather to be of value."
+                <br><strong>— Albert Einstein</strong>
+            </div>
+        </div>
+    </section>
+
+    <section id="filmmaking">
+        <div class="container">
+            <h2>🎥 Filmmaking & Storytelling</h2>
+            <p style="text-align: center; font-size: 1.2rem; margin-bottom: 2rem;">
+                Piyush sees the world through his camera lens, capturing meaningful stories that inspire change.
+            </p>
+            <div class="grid">
+                <div class="card">
+                    <h3>📹 Key Projects</h3>
+                    <ul>
+                        <li><strong>2025:</strong> Wipro Earthian journey documentary</li>
+                        <li><strong>2025:</strong> Mental health awareness videos</li>
+                        <li><strong>2024:</strong> Shehar Pathak memorial lecture coverage</li>
+                        <li><strong>2023:</strong> "Document of Documenting Biodiversity"</li>
+                        <li><strong>2022:</strong> City Nature Challenge documentation</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>🎬 Core Skills</h3>
+                    <ul>
+                        <li>Camera handling & cinematography</li>
+                        <li>Creative storytelling</li>
+                        <li>Event documentation</li>
+                        <li>Video editing</li>
+                        <li>Nature filmmaking</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="community" class="section-alt">
+        <div class="container">
+            <h2>🤝 Community Involvement</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>📚 Education</h3>
+                    <ul>
+                        <li>3 Community Book Fairs (2024)</li>
+                        <li>Science fairs mentor (2019-2025)</li>
+                        <li>Teaching science to younger kids</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>🌧️ Disaster Relief</h3>
+                    <ul>
+                        <li>Rain-relief efforts in Nanakmatta (2025)</li>
+                        <li>Community support during crises</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="advocacy">
+        <div class="container">
+            <h2>🗣️ Social Advocacy</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>🏳️‍🌈 LGBTQ+ Rights</h3>
+                    <ul>
+                        <li>Instagram: <span class="highlight">lumina.*.creative.*</span></li>
+                        <li>Local awareness sessions</li>
+                        <li>Community rights advocacy</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>🧠 Mental Health</h3>
+                    <ul>
+                        <li>Encouraging open conversations</li>
+                        <li>Video campaigns for youth</li>
+                        <li>Creating safe spaces to talk</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>🌐 Civic Engagement</h3>
+                    <ul>
+                        <li><strong>Digital Democracy Cohort (Batch 10)</strong> - 2024</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="culture" class="section-alt">
+        <div class="container">
+            <h2>🌿 Cultural Preservation</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Tharu Tribe Heritage</h3>
+                    <ul>
+                        <li>Documenting Tharu language</li>
+                        <li>Preserving cultural traditions</li>
+                        <li>Storytelling through media</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>🌍 Global Exchange</h3>
+                    <ul>
+                        <li>2-year program: Tharu (India) ↔ Coca (Mexico)</li>
+                        <li>Art & dialogue on identity</li>
+                        <li>Exhibitions in Delhi & Mexico</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="strengths">
+        <div class="container">
+            <h2>💪 Strengths & Growth</h2>
+            <div class="strengths-grid">
+                <div class="strength">Curiosity to Learn</div>
+                <div class="strength">Communication</div>
+                <div class="strength">Collaboration</div>
+                <div class="strength">Creative Thinking</div>
+                <div class="strength">Media Documentation</div>
+                <div class="challenge">
+                    🎯 Area for Growth: Time management & team leadership
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <h3>🌟 Piyush - Creating Value Through Stories & Service</h3>
+            <p>Nanakmatta Public School | U.S. Nagar, Uttarakhand | Tharu Tribe</p>
+            <div class="social-links">
+                <a href="https://www.instagram.com/piyush_rana_2009?utm_source=qr&igsh=MWxlNzVld3Q5azhsNA==" target="_blank">📸 Instagram</a>
+                <a href="#" target="_blank">🎥 YouTube</a>
+            </div>
+            <p style="margin-top: 1rem; opacity: 0.8;">Made with ❤️ for community impact</p>
+        </div>
+    </footer>
+</body>
+</html>
